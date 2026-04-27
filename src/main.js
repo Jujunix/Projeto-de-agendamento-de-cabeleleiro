@@ -7,3 +7,8 @@ import"./libs/dayjs"
 import "./styles/global.css"
 import "./styles/schedule.css"
 import "./styles/form.css"
+
+
+// JS
+import "./module/form/submit"
+import "./module/page-load"
