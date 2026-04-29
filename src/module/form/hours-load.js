@@ -1,8 +1,11 @@
 import dayjs from "dayjs"
 import {openingHours} from "../../utils/opening-hours.js"
+import { hoursClick } from "./hours-click.js"
 const hours = document.getElementById("hours")
 
 export function hoursLoad({date}){
+    // Limpa a lista de horários
+    hours.innerHTML = ""
     const opening = openingHours.map((hour) => {
         // Recupera somente a hora
         const [scheduleHour] = hour.split(":")
@@ -25,6 +28,25 @@ export function hoursLoad({date}){
 
 
         li.textContent = hour
+
+        if (hour === "9:00"){
+            hourHeaderadd("Manhã")
+        } else if (hour === "13:00"){
+            hourHeaderadd("Tarde")
+        } else if (hour === "18:00"){
+            hourHeaderadd("Noite")
+        }
         hours.append(li)
     })
+
+    // Adiciona os eventos de cliques nos horários disponíveis
+    hoursClick()
+}
+
+function hourHeaderadd(title){
+    const header = document.createElement("li")
+    header.classList.add("hour-period")
+    header.textContent = title
+
+    hours.append(header)
 }
