@@ -46,11 +46,11 @@ form.onsubmit = async (event) =>{
     const when = dayjs(selectDate.value).add(hour, 'hour')
 
 
-    // Gera um id
-    const id = new Date().getTime()
+    // Gera um id como string
+    const id = String(new Date().getTime())
     
     // Faz o agendamento
-  await scheduleNew({
+    await scheduleNew({
         id,
         name,
         when,
